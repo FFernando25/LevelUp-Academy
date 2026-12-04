@@ -51,7 +51,7 @@ button{cursor:pointer}
 .coursegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .course{border:1px solid var(--line);background:linear-gradient(155deg,#171423,#100e18);border-radius:17px;overflow:hidden;transition:.2s}
 .course:hover{transform:translateY(-3px);border-color:#64469b}
-.courseart{height:116px;display:flex;align-items:center;justify-content:center;font-size:43px;position:relative;overflow:hidden}
+.courseart{height:190px;display:flex;align-items:center;justify-content:center;font-size:43px;position:relative;overflow:hidden}
 .courseart:before,.courseart:after{content:"";position:absolute;border-radius:50%;width:150px;height:150px;border:1px solid #ffffff18;transform:translate(60px,20px)}
 .courseart:after{width:95px;height:95px;transform:translate(-80px,-40px)}
 .coursebody{padding:16px}
@@ -95,7 +95,7 @@ button{cursor:pointer}
 .footer{text-align:center;color:#6f687f;font-size:11px;margin-top:45px}
 .mobilehead{display:none}
 @media(max-width:950px){.app{grid-template-columns:210px 1fr}.coursegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#100d19f5;backdrop-filter:blur(14px)}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{display:flex;flex-direction:column;gap:3px;padding:7px 4px;margin:0;border-radius:9px;font-size:10px;align-items:center;flex:1}.nav .ico{font-size:17px}.main{padding:18px 14px 100px}.topbar{margin-bottom:17px}.profile small{display:none}.hero{border-radius:18px}.hero h1{font-size:29px}.coursegrid{grid-template-columns:1fr}.courseart{height:100px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.sectionhead{align-items:start}.lessonlayout{grid-template-columns:1fr}.modulebox{order:2}.lessoncontent{order:1}.achievements{grid-template-columns:repeat(2,1fr)}.search{width:100%}}
+@media(max-width:680px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#100d19f5;backdrop-filter:blur(14px)}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{display:flex;flex-direction:column;gap:3px;padding:7px 4px;margin:0;border-radius:9px;font-size:10px;align-items:center;flex:1}.nav .ico{font-size:17px}.main{padding:18px 14px 100px}.topbar{margin-bottom:17px}.profile small{display:none}.hero{border-radius:18px}.hero h1{font-size:29px}.coursegrid{grid-template-columns:1fr}.courseart{height:155px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.sectionhead{align-items:start}.lessonlayout{grid-template-columns:1fr}.modulebox{order:2}.lessoncontent{order:1}.achievements{grid-template-columns:repeat(2,1fr)}.search{width:100%}}
 
 /* LevelUp Academy 2.0 */
 .navlabel.extra{margin-top:12px}
@@ -142,6 +142,7 @@ button{cursor:pointer}
 .sitefooter{border-top:1px solid var(--line);margin-top:45px;padding:22px 0 8px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#817990;font-size:11px}
 .sitefooter a{color:#b99aff;text-decoration:none;margin-right:12px}
 .pillnote{display:inline-block;border:1px solid #49316e;border-radius:30px;padding:5px 10px;color:#c7aaff;font-size:10px;margin:3px}
+.profile-form{max-width:560px;display:grid;gap:12px}.profile-form input,.profile-form textarea,.profile-form select{width:100%;background:#151220;border:1px solid var(--line);color:white;border-radius:10px;padding:12px}.frame-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.frame-option{background:#151220;border:1px solid var(--line);color:#eee;border-radius:12px;padding:12px;min-width:125px;text-align:center}.frame-option.selected{border-color:#b99aff;background:#291d40}.feedback-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.feedback-choice button{padding:18px;border-radius:13px;border:1px solid var(--line);background:#171323;color:#eee;text-align:left}.feedback-choice button:hover{border-color:var(--purple)}
 @media(max-width:680px){.lessonhero{padding:16px}.lessonvideo{padding:10px}.video-placeholder{min-height:145px}.lesson-nav{flex-direction:column}.sitefooter{padding-bottom:20px}}
 
 .auth-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(5,4,10,.94);backdrop-filter:blur(14px)}
@@ -193,6 +194,8 @@ button{cursor:pointer}
   <button data-view="ai"><span class="ico">✧</span>LevelUp AI</button>
   <button data-view="mycourses"><span class="ico">◷</span>Minha jornada</button>
   <button data-view="achievements"><span class="ico">♜</span>Conquistas</button>
+  <button data-view="profile"><span class="ico">☺</span>Meu perfil</button>
+  <button data-view="feedback"><span class="ico">⚑</span>Feedback</button>
   <div class="navlabel extra">SOBRE A ACADEMIA</div>
   <button data-view="about"><span class="ico">✦</span>Sobre</button>
   <button data-view="faq"><span class="ico">?</span>FAQ</button>
@@ -237,6 +240,35 @@ button{cursor:pointer}
  <section class="view" id="achievements">
   <div class="sectionhead"><div><h2>Conquistas</h2><p>Continue aprendendo para desbloquear medalhas.</p></div></div>
   <div class="achievements" id="badges"></div>
+ </section>
+
+ <section class="view" id="profile">
+  <div class="sectionhead"><div><h2>Meu perfil</h2><p>Personalize como seu nome aparece na plataforma.</p></div></div>
+  <div class="card pagecopy">
+   <form class="profile-form" onsubmit="saveProfileName(event)">
+    <label>Nome de exibição<input id="displayNameInput" maxlength="40" placeholder="Como quer ser chamado?"></label>
+    <button class="btn" type="submit">Salvar nome</button>
+    <p class="notice" id="profileMessage">Entre na sua conta para salvar seu nome.</p>
+   </form>
+   <div class="sectionhead"><div><h2>Moldura do perfil</h2><p>Desbloqueie molduras ao conquistar medalhas e escolha sua favorita.</p></div></div>
+   <div id="frameOptions" class="frame-options"></div>
+  </div>
+ </section>
+
+ <section class="view" id="feedback">
+  <div class="sectionhead"><div><h2>Ajude a melhorar a LevelUp</h2><p>Envie um relato de problema ou uma ideia para a próxima atualização.</p></div></div>
+  <div class="card pagecopy">
+   <p>Os relatos serão preparados no GitHub. Você poderá revisar e publicar cada relato e acompanhar o andamento pela área de Issues.</p>
+   <label class="auth-field">Seu nome<input id="feedbackName" maxlength="60" placeholder="Nome (opcional)"></label>
+   <label class="auth-field">Resumo<input id="feedbackTitle" maxlength="100" placeholder="Ex.: O botão de concluir aula não funciona" required></label>
+   <label class="auth-field">Detalhes<textarea id="feedbackBody" rows="5" placeholder="Conte o que aconteceu ou explique sua sugestão..." required></textarea></label>
+   <div class="feedback-choice">
+    <button type="button" onclick="sendGitHubFeedback('bug')"><b>🐛 Relatar um problema</b><p class="muted">Avisar sobre algo que não está funcionando.</p></button>
+    <button type="button" onclick="sendGitHubFeedback('suggestion')"><b>💡 Enviar uma sugestão</b><p class="muted">Compartilhar uma ideia para a plataforma.</p></button>
+   </div>
+   <p class="notice">O GitHub abrirá uma página para revisar e publicar seu relato. Este site não armazena nem solicita token de acesso.</p>
+   <a class="btn secondary small" href="https://github.com/ffernando25/LevelUp-Academy/issues" target="_blank" rel="noopener">Acompanhar relatos no GitHub ↗</a>
+  </div>
  </section>
 
  <section class="view" id="ai">
@@ -309,9 +341,9 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_dZ0sRQDEMvl_Gs4MYWzTag_c05XxdAZ';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 let currentUser=null,visitorMode=false,authMode='login';
-function emptyState(){return {done:[],started:[],xp:0}}
+function emptyState(){return {done:[],started:[],xp:0,equippedFrame:'default'}}
 function stateStorageKey(){return currentUser?'levelup_state_user_'+currentUser.id:'levelup_state_guest'}
-function readState(){let raw=localStorage.getItem(stateStorageKey());if(!raw&&!currentUser){raw=localStorage.getItem('levelup_state');if(raw)localStorage.setItem('levelup_state_guest',raw)}try{const v=JSON.parse(raw||'{}');return {done:Array.isArray(v.done)?v.done:[],started:Array.isArray(v.started)?v.started:[],xp:Number(v.xp)||0}}catch(e){return emptyState()}}
+function readState(){let raw=localStorage.getItem(stateStorageKey());if(!raw&&!currentUser){raw=localStorage.getItem('levelup_state');if(raw)localStorage.setItem('levelup_state_guest',raw)}try{const v=JSON.parse(raw||'{}');return {done:Array.isArray(v.done)?v.done:[],started:Array.isArray(v.started)?v.started:[],xp:Number(v.xp)||0,equippedFrame:typeof v.equippedFrame==='string'?v.equippedFrame:'default'}}catch(e){return emptyState()}}
 let state=emptyState();
 let currentCourse=null,currentLesson=0,filter='Todos';
 const LEVELUP_AI_ENDPOINT='';
@@ -324,17 +356,66 @@ function card(c){let p=progress(c);return `<div class="course"><div class="cours
 function renderCourses(){let q=(document.getElementById('search')?.value||'').toLowerCase();document.getElementById('allcourses').innerHTML=courses.filter(c=>(filter==='Todos'||c.cat===filter)&&(c.title+' '+c.desc+' '+c.cat).toLowerCase().includes(q)).map(card).join('')||'<div class="empty">Nenhum curso encontrado.</div>'}
 function init(){document.getElementById('featured').innerHTML=courses.slice(0,3).map(card).join('');document.getElementById('filters').innerHTML=categories.map(x=>`<button class="filter ${filter===x?'active':''}" onclick="filter='${x}';renderFilters()">${x}</button>`).join('');renderCourses();updateStats();renderJourney();renderBadges()}
 function renderFilters(){document.getElementById('filters').innerHTML=categories.map(x=>`<button class="filter ${filter===x?'active':''}" onclick="filter='${x}';renderFilters()">${x}</button>`).join('');renderCourses()}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let names={home:'Início',courses:'Cursos',ai:'LevelUp AI',mycourses:'Minha jornada',achievements:'Conquistas',lesson:'Aula',about:'Sobre',faq:'FAQ',contact:'Contato',support:'Apoie',privacy:'Privacidade',terms:'Termos'};document.getElementById('crumb').textContent=names[id]||'Início';if(id==='mycourses')renderJourney();if(id==='achievements')renderBadges();if(id==='ai')initAi();window.scrollTo(0,0)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let names={home:'Início',courses:'Cursos',ai:'LevelUp AI',mycourses:'Minha jornada',achievements:'Conquistas',profile:'Meu perfil',feedback:'Feedback',lesson:'Aula',about:'Sobre',faq:'FAQ',contact:'Contato',support:'Apoie',privacy:'Privacidade',terms:'Termos'};document.getElementById('crumb').textContent=names[id]||'Início';if(id==='mycourses')renderJourney();if(id==='achievements')renderBadges();if(id==='profile')renderProfile();if(id==='ai')initAi();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function openCourse(id){currentCourse=courses.find(c=>c.id===id);if(!state.started.includes(id)){state.started.push(id);save()}currentLesson=currentCourse.lessons.findIndex((_,i)=>!state.done.includes(id+'-'+i));if(currentLesson<0)currentLesson=0;renderLesson();showView('lesson')}
 function renderLesson(){let c=currentCourse,l=c.lessons[currentLesson];document.getElementById('lessonTag').textContent=c.title.toUpperCase();document.getElementById('lessonlist').innerHTML=c.lessons.map((x,i)=>`<button class="lessonlink ${i===currentLesson?'active':''}" onclick="currentLesson=${i};renderLesson()">${state.done.includes(c.id+'-'+i)?'✓':'○'}　${i+1}. ${x[0]}</button>`).join('');let done=state.done.includes(c.id+'-'+currentLesson);let videoQuery=encodeURIComponent(c.title+' '+l[0]+' aula explicação');document.getElementById('lessonbody').innerHTML=`<div class="lessonhero"><span class="eyebrow">TRILHA DE APRENDIZADO · AULA ${currentLesson+1}/${c.lessons.length}</span><h1>${l[0]}</h1><p>${c.title} · Conteúdo para aprender no seu ritmo, com explicações, exemplo e prática.</p><div class="progress"><span style="width:${progress(c)}%"></span></div><p>${progress(c)}% desta trilha concluída</p></div><h2>📖 Entenda o conceito</h2><p>${l[1]}</p><h2>🔎 Aprofundando</h2><p>${l[2]}</p><div class="callout">💡 <b>Exemplo prático:</b><br>${l[3]}</div><div class="learningbox"><h3>🎯 O que você deve aprender</h3><ul><li>Compreender a ideia principal de ${l[0].toLowerCase()}.</li><li>Reconhecer onde esse conhecimento aparece na prática.</li><li>Explicar o conceito com suas próprias palavras.</li></ul></div><h2>🧩 Desafio da aula</h2><p>${l[4]}</p><div class="callout">✍️ <b>Atividade:</b> resolva o desafio em um caderno ou arquivo de estudos. Depois, tente explicar como chegou à sua resposta.</div><div class="lessonvideo"><h3 style="margin:0 0 10px">▶ Vídeo complementar</h3><div class="video-placeholder"><div><div class="playmark">▶</div><b>Continue aprendendo em vídeo</b><p class="muted" style="font-size:12px">Abrir uma busca de vídeos sobre esta aula no YouTube.</p><a class="btn small" style="display:inline-block;text-decoration:none" href="https://www.youtube.com/results?search_query=${videoQuery}" target="_blank" rel="noopener">Encontrar vídeos no YouTube ↗</a></div></div><p class="notice">Os resultados são fornecidos pelo YouTube. Escolha materiais confiáveis e adequados ao seu nível.</p></div><div class="tutor-preview"><span class="eyebrow">LEVELUP AI · PROFESSOR VIRTUAL</span><h3 style="margin:8px 0">Ficou com alguma dúvida?</h3><p>Converse com seu professor virtual sobre este curso e receba explicações passo a passo.</p><button class="btn secondary small" onclick="showView('ai');initAi();document.getElementById('aiCourse').value=currentCourse.id;updateAiLessons();document.getElementById('aiLesson').value=currentLesson">Perguntar ao LevelUp AI ↗</button></div><div class="lesson-actions"><button class="btn" onclick="completeLesson()" ${done?'disabled':''}>${done?'Aula concluída ✓':'Marcar aula como concluída +50 XP'}</button></div><div class="lesson-nav"><button class="btn secondary" onclick="navigateLesson(-1)" ${currentLesson===0?'disabled':''}>← Aula anterior</button><button class="btn" onclick="navigateLesson(1)" ${currentLesson===c.lessons.length-1?'disabled':''}>Próxima aula →</button></div><p class="notice">Você pode voltar e revisar qualquer aula. Seu progresso fica salvo neste navegador.</p>`}
 function navigateLesson(direction){if(!currentCourse)return;let next=currentLesson+direction;if(next>=0&&next<currentCourse.lessons.length){currentLesson=next;renderLesson();window.scrollTo(0,0)}}
-function sendContact(event){event.preventDefault();let n=document.getElementById('contactName').value,e=document.getElementById('contactEmail').value,m=document.getElementById('contactMessage').value;let subject=encodeURIComponent('Contato - LevelUp Academy');let body=encodeURIComponent('Nome: '+n+'\nE-mail: '+e+'\n\n'+m);window.location.href='mailto:contato@levelupacademy.example?subject='+subject+'&body='+body;alert('Antes de publicar, troque contato@levelupacademy.example pelo e-mail oficial no código.')}
+function sendContact(event){event.preventDefault();let n=document.getElementById('contactName').value,e=document.getElementById('contactEmail').value,m=document.getElementById('contactMessage').value;let subject=encodeURIComponent('Contato - LevelUp Academy');let body=encodeURIComponent('Nome: '+n+'\nE-mail: '+e+'\n\n'+m);window.location.href='mailto:levelupcontactus2026@gmail.com?subject='+subject+'&body='+body;alert('Seu aplicativo de e-mail será aberto para enviar a mensagem.')}
 
 function completeLesson(){let key=currentCourse.id+'-'+currentLesson;if(!state.done.includes(key)){state.done.push(key);state.xp+=50;save();renderLesson();renderJourney();renderBadges()}}
 function updateStats(){let xp=state.xp||0;document.getElementById('xp').textContent=xp+' XP';document.getElementById('level').textContent='Nível '+(Math.floor(xp/200)+1);document.getElementById('levelhint').textContent=['Iniciante','Explorador','Praticante','Dedicado','Especialista'][Math.min(4,Math.floor(xp/400))];document.getElementById('completed').textContent=state.done.length;document.getElementById('started').textContent=state.started.length}
 function renderJourney(){let list=courses.filter(c=>state.started.includes(c.id));document.getElementById('journey').innerHTML=list.length?`<div class="coursegrid">${list.map(card).join('')}</div>`:'<div class="empty"><div style="font-size:32px">🧭</div><h3>Seu caminho começa com uma escolha</h3><p>Você ainda não iniciou nenhum curso.</p><button class="btn" onclick="showView(\'courses\')">Explorar cursos</button></div>'}
 function renderBadges(){let defs=[['🌱','Primeiro passo','Inicie seu primeiro curso.',state.started.length>=1],['📘','Curioso','Conclua sua primeira aula.',state.done.length>=1],['⚡','Em evolução','Acumule 200 XP.',state.xp>=200],['🎯','Persistente','Conclua cinco aulas.',state.done.length>=5],['🏅','Trilha completa','Conclua todas as aulas de um curso.',courses.some(c=>progress(c)===100)],['🚀','Explorador','Inicie três cursos.',state.started.length>=3]];document.getElementById('badges').innerHTML=defs.map(d=>`<div class="achievement ${d[3]?'':'locked'}"><div class="medal">${d[0]}</div><b>${d[1]}</b><small>${d[2]}</small><div style="margin-top:10px;font-size:10px;color:${d[3]?'#58d6a0':'#817990'}">${d[3]?'✓ DESBLOQUEADA':'🔒 BLOQUEADA'}</div></div>`).join('')}
+
+
+function frameShadow(frame){
+ const shadows={default:'none',purple:'0 0 0 3px #9b6cff,0 0 12px #9b6cff88',green:'0 0 0 3px #58d6a0,0 0 12px #58d6a088',gold:'0 0 0 3px #ffd36e,0 0 12px #ffd36e88'};
+ return shadows[frame]||'none';
+}
+function unlockedFrames(){
+ const items=[{id:'default',name:'Padrão',emoji:'○',unlocked:true},{id:'purple',name:'Primeiro passo',emoji:'💜',unlocked:state.started.length>=1},{id:'green',name:'Aprendiz',emoji:'🌱',unlocked:state.done.length>=1},{id:'gold',name:'Persistente',emoji:'🏅',unlocked:state.done.length>=5}];
+ return items;
+}
+function renderProfile(){
+ const input=document.getElementById('displayNameInput');
+ if(input)input.value=currentUser?.user_metadata?.display_name||'';
+ const box=document.getElementById('frameOptions');
+ if(!box)return;
+ box.innerHTML=unlockedFrames().map(f=>`<button type="button" class="frame-option ${state.equippedFrame===f.id?'selected':''}" ${f.unlocked?'':'disabled'} onclick="equipFrame('${f.id}')"><div style="font-size:24px">${f.emoji}</div><b>${f.name}</b><small style="display:block;color:var(--muted);margin-top:5px">${f.unlocked?(state.equippedFrame===f.id?'Em uso':'Desbloqueada'):'Bloqueada'}</small></button>`).join('');
+}
+async function saveProfileName(event){
+ event.preventDefault();
+ const name=document.getElementById('displayNameInput').value.trim();
+ const msg=document.getElementById('profileMessage');
+ if(!name){msg.textContent='Digite um nome para continuar.';return;}
+ if(!currentUser||!supabaseClient){msg.textContent='Entre na sua conta para salvar seu nome.';return;}
+ msg.textContent='Salvando...';
+ const {data,error}=await supabaseClient.auth.updateUser({data:{display_name:name}});
+ if(error){msg.textContent='Não foi possível salvar: '+error.message;return;}
+ currentUser=data.user;updateProfile();msg.textContent='Nome atualizado com sucesso! 💜';
+}
+function equipFrame(id){
+ const frame=unlockedFrames().find(f=>f.id===id);
+ if(!frame||!frame.unlocked)return;
+ state.equippedFrame=id;save();updateProfile();renderProfile();
+}
+function sendGitHubFeedback(type){
+ const title=document.getElementById('feedbackTitle').value.trim();
+ const details=document.getElementById('feedbackBody').value.trim();
+ const name=document.getElementById('feedbackName').value.trim();
+ if(!title||!details){alert('Preencha o resumo e os detalhes antes de continuar.');return;}
+ const prefix=type==='bug'?'[Bug] ':'[Sugestão] ';
+ const body=`Tipo: ${type==='bug'?'Relato de problema':'Sugestão'}
+Nome: ${name||'Não informado'}
+
+Detalhes:
+${details}
+
+Enviado pela LevelUp Academy.`;
+ const url='https://github.com/ffernando25/LevelUp-Academy/issues/new?title='+encodeURIComponent(prefix+title)+'&body='+encodeURIComponent(body);
+ window.open(url,'_blank','noopener');
+}
 
 function initAi(){const sel=document.getElementById('aiCourse');if(!sel.options.length){sel.innerHTML=courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join('');}if(currentCourse)sel.value=currentCourse.id;updateAiLessons()}
 function updateAiLessons(){const c=courses.find(x=>x.id===document.getElementById('aiCourse').value)||courses[0];document.getElementById('aiLesson').innerHTML=c.lessons.map((l,i)=>`<option value="${i}">${i+1}. ${l[0]}</option>`).join('');}
@@ -344,13 +425,13 @@ async function sendAiQuestion(){const input=document.getElementById('aiQuestion'
 
 function setAuthMode(mode){authMode=mode;document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('signupTab').classList.toggle('active',mode==='signup');document.getElementById('authTitle').textContent=mode==='login'?'Bem-vindo de volta':'Crie sua conta';document.getElementById('authIntro').textContent=mode==='login'?'Entre com seu e-mail e senha para continuar seus estudos.':'Cadastre-se para acessar a LevelUp Academy como aluno.';document.getElementById('authSubmit').textContent=mode==='login'?'Entrar na plataforma':'Criar minha conta';document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';document.getElementById('authMessage').textContent=''}
 function authMessage(msg,isError=false){const el=document.getElementById('authMessage');el.textContent=msg;el.style.color=isError?'#ff8294':'#c9afff'}
-function continueAsGuest(){currentUser=null;visitorMode=true;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init()}
+function continueAsGuest(){currentUser=null;visitorMode=true;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}
 function openAccount(){document.getElementById('authGate').style.display='grid';setAuthMode('login')}
-function updateProfile(){const name=currentUser?.email||'Visitante';document.getElementById('profileName').textContent=currentUser?(name.split('@')[0]):'Visitante';document.getElementById('profileMode').textContent=currentUser?'Conta conectada · progresso neste dispositivo':'Modo visitante · progresso local';document.getElementById('profileAvatar').textContent=(currentUser?name[0]:'V').toUpperCase();const action=document.getElementById('profileAction');if(currentUser){action.textContent='Sair';action.onclick=signOutUser}else{action.textContent='Entrar';action.onclick=openAccount}}
-async function submitAuth(event){event.preventDefault();if(!supabaseClient){authMessage('Não foi possível carregar o serviço de autenticação. Atualize a página e tente novamente.',true);return}const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const button=document.getElementById('authSubmit');button.disabled=true;button.textContent='Aguarde...';try{if(authMode==='signup'){const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;if(data.session){currentUser=data.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init()}else{authMessage('Cadastro enviado! Confira seu e-mail para confirmar a conta. Depois volte aqui e entre com sua senha.');setAuthMode('login')}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init()}}catch(err){authMessage(err.message||'Não foi possível autenticar. Confira os dados e tente novamente.',true)}finally{button.disabled=false;button.textContent=authMode==='login'?'Entrar na plataforma':'Criar minha conta'}}
+function updateProfile(){const name=currentUser?.user_metadata?.display_name||currentUser?.email||'Visitante';document.getElementById('profileName').textContent=currentUser?name:'Visitante';document.getElementById('profileMode').textContent=currentUser?'Conta conectada · progresso neste dispositivo':'Modo visitante · progresso local';document.getElementById('profileAvatar').textContent=(currentUser?name[0]:'V').toUpperCase();document.getElementById('profileAvatar').style.boxShadow=frameShadow(state.equippedFrame);const action=document.getElementById('profileAction');if(currentUser){action.textContent='Sair';action.onclick=signOutUser}else{action.textContent='Entrar';action.onclick=openAccount}}
+async function submitAuth(event){event.preventDefault();if(!supabaseClient){authMessage('Não foi possível carregar o serviço de autenticação. Atualize a página e tente novamente.',true);return}const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const button=document.getElementById('authSubmit');button.disabled=true;button.textContent='Aguarde...';try{if(authMode==='signup'){const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;if(data.session){currentUser=data.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else{authMessage('Cadastro enviado! Confira seu e-mail para confirmar a conta. Depois volte aqui e entre com sua senha.');setAuthMode('login')}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}}catch(err){authMessage(err.message||'Não foi possível autenticar. Confira os dados e tente novamente.',true)}finally{button.disabled=false;button.textContent=authMode==='login'?'Entrar na plataforma':'Criar minha conta'}}
 async function signOutUser(){if(supabaseClient)await supabaseClient.auth.signOut();currentUser=null;visitorMode=true;state=readState();updateProfile();init();openAccount()}
-async function bootAuth(){if(!supabaseClient){document.getElementById('authGate').style.display='grid';authMessage('Serviço de autenticação indisponível. Você ainda pode entrar como visitante.',true);return}try{const {data}=await supabaseClient.auth.getSession();if(data.session){currentUser=data.session.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init()}else{document.getElementById('authGate').style.display='grid';setAuthMode('login')}}catch(e){document.getElementById('authGate').style.display='grid';setAuthMode('login')}}
-supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user){currentUser=session.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init()}else if(event==='SIGNED_OUT'){currentUser=null;visitorMode=true;state=readState();updateProfile();init()}});
+async function bootAuth(){if(!supabaseClient){document.getElementById('authGate').style.display='grid';authMessage('Serviço de autenticação indisponível. Você ainda pode entrar como visitante.',true);return}try{const {data}=await supabaseClient.auth.getSession();if(data.session){currentUser=data.session.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else{document.getElementById('authGate').style.display='grid';setAuthMode('login')}}catch(e){document.getElementById('authGate').style.display='grid';setAuthMode('login')}}
+supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user){currentUser=session.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else if(event==='SIGNED_OUT'){currentUser=null;visitorMode=true;state=readState();updateProfile();init();renderProfile()}});
 
 bootAuth();
 </script>
