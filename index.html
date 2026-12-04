@@ -164,6 +164,7 @@ button{cursor:pointer}
 .auth-user{display:flex;align-items:center;gap:8px}
 .auth-user button{font-size:11px;padding:7px 9px}
 .guest-note{border:1px solid #3a304b;background:#171323;border-radius:11px;padding:11px;color:#aaa2bd;font-size:11px;line-height:1.5;margin-top:14px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.admin-row:last-child{border-bottom:0}.admin-row small{display:block;color:var(--muted);margin-top:4px}.admin-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-actions select,.admin-actions input{background:#151220;color:#eee;border:1px solid var(--line);border-radius:8px;padding:8px}.admin-status{font-size:11px;color:#c9afff}.admin-row button{font-size:11px}.admin-empty{padding:18px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -176,6 +177,7 @@ button{cursor:pointer}
    <label class="auth-field">E-mail<input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
    <label class="auth-field">Senha<input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" required></label>
    <div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Entrar na plataforma</button></div>
+   <button type="button" class="btn secondary small" id="forgotPasswordBtn" onclick="sendPasswordRecovery()" style="width:100%;margin-top:10px">Esqueci minha senha</button>
   </form>
   <div class="auth-message" id="authMessage" role="status"></div>
   <div class="auth-divider">OU</div>
@@ -196,6 +198,7 @@ button{cursor:pointer}
   <button data-view="achievements"><span class="ico">♜</span>Conquistas</button>
   <button data-view="profile"><span class="ico">☺</span>Meu perfil</button>
   <button data-view="feedback"><span class="ico">⚑</span>Feedback</button>
+  <button data-view="admin" id="adminNav" style="display:none"><span class="ico">⚙</span>Administração</button>
   <div class="navlabel extra">SOBRE A ACADEMIA</div>
   <button data-view="about"><span class="ico">✦</span>Sobre</button>
   <button data-view="faq"><span class="ico">?</span>FAQ</button>
@@ -255,19 +258,49 @@ button{cursor:pointer}
   </div>
  </section>
 
+ <section class="view" id="admin">
+  <div class="sectionhead"><div><h2>Painel administrativo</h2><p>Área exclusiva do proprietário da LevelUp Academy.</p></div><button class="btn secondary small" onclick="loadAdminPanel()">Atualizar dados</button></div>
+  <div id="adminMessage" class="notice">Carregando painel...</div>
+  <div class="stats" id="adminStats">
+   <div class="stat"><div class="stat-top">Alunos cadastrados</div><strong id="adminStudentsCount">—</strong></div>
+   <div class="stat"><div class="stat-top">Cursos</div><strong id="adminCoursesCount">—</strong></div>
+   <div class="stat"><div class="stat-top">Relatos recebidos</div><strong id="adminFeedbackCount">—</strong></div>
+   <div class="stat"><div class="stat-top">Aulas concluídas</div><strong id="adminCompletedCount">—</strong></div>
+  </div>
+  <div class="card pagecopy" style="margin-bottom:18px">
+   <div class="sectionhead"><div><h2>Alunos</h2><p>Pesquise por nome ou e-mail. A alteração de cargo é exclusiva do proprietário.</p></div></div>
+   <input class="search" id="adminStudentSearch" placeholder="Buscar aluno por nome ou e-mail" oninput="renderAdminStudents()">
+   <div id="adminStudentsList" class="notice">Carregando alunos...</div>
+  </div>
+  <div class="card pagecopy" style="margin-bottom:18px">
+   <div class="sectionhead"><div><h2>Gerenciar cursos</h2><p>Adicionar, editar, publicar ou remover cursos do catálogo do Supabase.</p></div></div>
+   <form class="profile-form" id="adminCourseForm" onsubmit="saveAdminCourse(event)">
+    <input type="hidden" id="adminCourseId">
+    <label>Título<input id="adminCourseTitle" maxlength="100" required placeholder="Nome do curso"></label>
+    <label>Slug<input id="adminCourseSlug" maxlength="120" required placeholder="exemplo-curso"></label>
+    <label>Descrição<textarea id="adminCourseDescription" rows="3" placeholder="Descrição do curso"></textarea></label>
+    <label>URL da imagem<input id="adminCourseImage" type="url" placeholder="https://..."></label>
+    <label><input id="adminCoursePublished" type="checkbox"> Curso publicado</label>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Salvar curso</button><button class="btn secondary" type="button" onclick="resetAdminCourseForm()">Limpar</button></div>
+   </form>
+   <div id="adminCoursesList" class="notice">Carregando cursos...</div>
+  </div>
+  <div class="card pagecopy">
+   <div class="sectionhead"><div><h2>Caixa de feedback</h2><p>Relatos enviados pelos alunos, com status de atendimento.</p></div></div>
+   <div id="adminFeedbackList" class="notice">Carregando feedback...</div>
+  </div>
+ </section>
+
  <section class="view" id="feedback">
   <div class="sectionhead"><div><h2>Ajude a melhorar a LevelUp</h2><p>Envie um relato de problema ou uma ideia para a próxima atualização.</p></div></div>
   <div class="card pagecopy">
-   <p>Os relatos serão preparados no GitHub. Você poderá revisar e publicar cada relato e acompanhar o andamento pela área de Issues.</p>
+   <p>Envie bugs e sugestões diretamente para a equipe. Seus relatos ficam armazenados no banco de dados da LevelUp Academy.</p>
    <label class="auth-field">Seu nome<input id="feedbackName" maxlength="60" placeholder="Nome (opcional)"></label>
+   <label class="auth-field">Tipo<select id="feedbackType"><option value="bug">Relatar um problema</option><option value="suggestion">Enviar uma sugestão</option><option value="other">Outro assunto</option></select></label>
    <label class="auth-field">Resumo<input id="feedbackTitle" maxlength="100" placeholder="Ex.: O botão de concluir aula não funciona" required></label>
    <label class="auth-field">Detalhes<textarea id="feedbackBody" rows="5" placeholder="Conte o que aconteceu ou explique sua sugestão..." required></textarea></label>
-   <div class="feedback-choice">
-    <button type="button" onclick="sendGitHubFeedback('bug')"><b>🐛 Relatar um problema</b><p class="muted">Avisar sobre algo que não está funcionando.</p></button>
-    <button type="button" onclick="sendGitHubFeedback('suggestion')"><b>💡 Enviar uma sugestão</b><p class="muted">Compartilhar uma ideia para a plataforma.</p></button>
-   </div>
-   <p class="notice">O GitHub abrirá uma página para revisar e publicar seu relato. Este site não armazena nem solicita token de acesso.</p>
-   <a class="btn secondary small" href="https://github.com/ffernando25/LevelUp-Academy/issues" target="_blank" rel="noopener">Acompanhar relatos no GitHub ↗</a>
+   <button class="btn" type="button" onclick="submitFeedback()">Enviar relato</button>
+   <p class="notice" id="feedbackMessage">Entre na sua conta para enviar um relato.</p>
   </div>
  </section>
 
@@ -341,6 +374,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_dZ0sRQDEMvl_Gs4MYWzTag_c05XxdAZ';
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 let currentUser=null,visitorMode=false,authMode='login';
+let isOwnerAdmin=false,adminStudents=[],adminCourses=[],adminFeedback=[];
 function emptyState(){return {done:[],started:[],xp:0,equippedFrame:'default'}}
 function stateStorageKey(){return currentUser?'levelup_state_user_'+currentUser.id:'levelup_state_guest'}
 function readState(){let raw=localStorage.getItem(stateStorageKey());if(!raw&&!currentUser){raw=localStorage.getItem('levelup_state');if(raw)localStorage.setItem('levelup_state_guest',raw)}try{const v=JSON.parse(raw||'{}');return {done:Array.isArray(v.done)?v.done:[],started:Array.isArray(v.started)?v.started:[],xp:Number(v.xp)||0,equippedFrame:typeof v.equippedFrame==='string'?v.equippedFrame:'default'}}catch(e){return emptyState()}}
@@ -356,7 +390,7 @@ function card(c){let p=progress(c);return `<div class="course"><div class="cours
 function renderCourses(){let q=(document.getElementById('search')?.value||'').toLowerCase();document.getElementById('allcourses').innerHTML=courses.filter(c=>(filter==='Todos'||c.cat===filter)&&(c.title+' '+c.desc+' '+c.cat).toLowerCase().includes(q)).map(card).join('')||'<div class="empty">Nenhum curso encontrado.</div>'}
 function init(){document.getElementById('featured').innerHTML=courses.slice(0,3).map(card).join('');document.getElementById('filters').innerHTML=categories.map(x=>`<button class="filter ${filter===x?'active':''}" onclick="filter='${x}';renderFilters()">${x}</button>`).join('');renderCourses();updateStats();renderJourney();renderBadges()}
 function renderFilters(){document.getElementById('filters').innerHTML=categories.map(x=>`<button class="filter ${filter===x?'active':''}" onclick="filter='${x}';renderFilters()">${x}</button>`).join('');renderCourses()}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let names={home:'Início',courses:'Cursos',ai:'LevelUp AI',mycourses:'Minha jornada',achievements:'Conquistas',profile:'Meu perfil',feedback:'Feedback',lesson:'Aula',about:'Sobre',faq:'FAQ',contact:'Contato',support:'Apoie',privacy:'Privacidade',terms:'Termos'};document.getElementById('crumb').textContent=names[id]||'Início';if(id==='mycourses')renderJourney();if(id==='achievements')renderBadges();if(id==='profile')renderProfile();if(id==='ai')initAi();window.scrollTo(0,0)}
+function showView(id){if(id==='admin'&&!isOwnerAdmin){alert('Área exclusiva do proprietário.');return;}document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let names={home:'Início',courses:'Cursos',ai:'LevelUp AI',mycourses:'Minha jornada',achievements:'Conquistas',profile:'Meu perfil',feedback:'Feedback',admin:'Administração',lesson:'Aula',about:'Sobre',faq:'FAQ',contact:'Contato',support:'Apoie',privacy:'Privacidade',terms:'Termos'};document.getElementById('crumb').textContent=names[id]||'Início';if(id==='mycourses')renderJourney();if(id==='achievements')renderBadges();if(id==='profile')renderProfile();if(id==='ai')initAi();if(id==='admin')loadAdminPanel();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function openCourse(id){currentCourse=courses.find(c=>c.id===id);if(!state.started.includes(id)){state.started.push(id);save()}currentLesson=currentCourse.lessons.findIndex((_,i)=>!state.done.includes(id+'-'+i));if(currentLesson<0)currentLesson=0;renderLesson();showView('lesson')}
 function renderLesson(){let c=currentCourse,l=c.lessons[currentLesson];document.getElementById('lessonTag').textContent=c.title.toUpperCase();document.getElementById('lessonlist').innerHTML=c.lessons.map((x,i)=>`<button class="lessonlink ${i===currentLesson?'active':''}" onclick="currentLesson=${i};renderLesson()">${state.done.includes(c.id+'-'+i)?'✓':'○'}　${i+1}. ${x[0]}</button>`).join('');let done=state.done.includes(c.id+'-'+currentLesson);let videoQuery=encodeURIComponent(c.title+' '+l[0]+' aula explicação');document.getElementById('lessonbody').innerHTML=`<div class="lessonhero"><span class="eyebrow">TRILHA DE APRENDIZADO · AULA ${currentLesson+1}/${c.lessons.length}</span><h1>${l[0]}</h1><p>${c.title} · Conteúdo para aprender no seu ritmo, com explicações, exemplo e prática.</p><div class="progress"><span style="width:${progress(c)}%"></span></div><p>${progress(c)}% desta trilha concluída</p></div><h2>📖 Entenda o conceito</h2><p>${l[1]}</p><h2>🔎 Aprofundando</h2><p>${l[2]}</p><div class="callout">💡 <b>Exemplo prático:</b><br>${l[3]}</div><div class="learningbox"><h3>🎯 O que você deve aprender</h3><ul><li>Compreender a ideia principal de ${l[0].toLowerCase()}.</li><li>Reconhecer onde esse conhecimento aparece na prática.</li><li>Explicar o conceito com suas próprias palavras.</li></ul></div><h2>🧩 Desafio da aula</h2><p>${l[4]}</p><div class="callout">✍️ <b>Atividade:</b> resolva o desafio em um caderno ou arquivo de estudos. Depois, tente explicar como chegou à sua resposta.</div><div class="lessonvideo"><h3 style="margin:0 0 10px">▶ Vídeo complementar</h3><div class="video-placeholder"><div><div class="playmark">▶</div><b>Continue aprendendo em vídeo</b><p class="muted" style="font-size:12px">Abrir uma busca de vídeos sobre esta aula no YouTube.</p><a class="btn small" style="display:inline-block;text-decoration:none" href="https://www.youtube.com/results?search_query=${videoQuery}" target="_blank" rel="noopener">Encontrar vídeos no YouTube ↗</a></div></div><p class="notice">Os resultados são fornecidos pelo YouTube. Escolha materiais confiáveis e adequados ao seu nível.</p></div><div class="tutor-preview"><span class="eyebrow">LEVELUP AI · PROFESSOR VIRTUAL</span><h3 style="margin:8px 0">Ficou com alguma dúvida?</h3><p>Converse com seu professor virtual sobre este curso e receba explicações passo a passo.</p><button class="btn secondary small" onclick="showView('ai');initAi();document.getElementById('aiCourse').value=currentCourse.id;updateAiLessons();document.getElementById('aiLesson').value=currentLesson">Perguntar ao LevelUp AI ↗</button></div><div class="lesson-actions"><button class="btn" onclick="completeLesson()" ${done?'disabled':''}>${done?'Aula concluída ✓':'Marcar aula como concluída +50 XP'}</button></div><div class="lesson-nav"><button class="btn secondary" onclick="navigateLesson(-1)" ${currentLesson===0?'disabled':''}>← Aula anterior</button><button class="btn" onclick="navigateLesson(1)" ${currentLesson===c.lessons.length-1?'disabled':''}>Próxima aula →</button></div><p class="notice">Você pode voltar e revisar qualquer aula. Seu progresso fica salvo neste navegador.</p>`}
@@ -370,11 +404,12 @@ function renderBadges(){let defs=[['🌱','Primeiro passo','Inicie seu primeiro 
 
 
 function frameShadow(frame){
- const shadows={default:'none',purple:'0 0 0 3px #9b6cff,0 0 12px #9b6cff88',green:'0 0 0 3px #58d6a0,0 0 12px #58d6a088',gold:'0 0 0 3px #ffd36e,0 0 12px #ffd36e88'};
+ const shadows={default:'none',purple:'0 0 0 3px #9b6cff,0 0 12px #9b6cff88',green:'0 0 0 3px #58d6a0,0 0 12px #58d6a088',gold:'0 0 0 3px #ffd36e,0 0 12px #ffd36e88',owner:'0 0 0 3px #e7c66a,0 0 16px #e7c66aaa'};
  return shadows[frame]||'none';
 }
 function unlockedFrames(){
  const items=[{id:'default',name:'Padrão',emoji:'○',unlocked:true},{id:'purple',name:'Primeiro passo',emoji:'💜',unlocked:state.started.length>=1},{id:'green',name:'Aprendiz',emoji:'🌱',unlocked:state.done.length>=1},{id:'gold',name:'Persistente',emoji:'🏅',unlocked:state.done.length>=5}];
+ if(isOwnerAdmin)items.push({id:'owner',name:'OWNER',emoji:'👑',unlocked:true});
  return items;
 }
 function renderProfile(){
@@ -395,10 +430,13 @@ async function saveProfileName(event){
  if(error){msg.textContent='Não foi possível salvar: '+error.message;return;}
  currentUser=data.user;updateProfile();msg.textContent='Nome atualizado com sucesso! 💜';
 }
-function equipFrame(id){
+async function equipFrame(id){
  const frame=unlockedFrames().find(f=>f.id===id);
  if(!frame||!frame.unlocked)return;
- state.equippedFrame=id;save();updateProfile();renderProfile();
+ if(id==='owner'&&!isOwnerAdmin){alert('Moldura exclusiva do proprietário.');return;}
+ state.equippedFrame=id;save();
+ if(currentUser&&supabaseClient){const {error}=await supabaseClient.from('user_profile_settings').upsert({user_id:currentUser.id,equipped_frame:id,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){alert('Não foi possível sincronizar a moldura: '+error.message);return;}}
+ updateProfile();renderProfile();
 }
 function sendGitHubFeedback(type){
  const title=document.getElementById('feedbackTitle').value.trim();
@@ -417,21 +455,79 @@ Enviado pela LevelUp Academy.`;
  window.open(url,'_blank','noopener');
 }
 
+async function refreshAuthorization(){
+ isOwnerAdmin=false;
+ const nav=document.getElementById('adminNav');
+ if(!currentUser||!supabaseClient){nav.style.display='none';return;}
+ try{
+  const {data,error}=await supabaseClient.from('profiles').select('role').eq('id',currentUser.id).maybeSingle();
+  if(error)throw error;
+  isOwnerAdmin=currentUser.id==='4394be34-d389-447d-8200-f8a1f621f06a' && data?.role==='admin';
+  nav.style.display=isOwnerAdmin?'block':'none';
+  if(isOwnerAdmin){const f=await supabaseClient.from('user_profile_settings').select('equipped_frame').eq('user_id',currentUser.id).maybeSingle();if(f.data?.equipped_frame)state.equippedFrame=f.data.equipped_frame;}
+ }catch(e){nav.style.display='none';console.error('Falha ao verificar perfil administrativo:',e);}
+}
+async function loadAdminPanel(){
+ if(!isOwnerAdmin||!supabaseClient)return;
+ const msg=document.getElementById('adminMessage');msg.textContent='Atualizando informações...';
+ try{
+  const [students,coursesData,feedbackData,progressData]=await Promise.all([
+   supabaseClient.from('profiles').select('id,display_name,email,role,created_at').order('created_at',{ascending:false}),
+   supabaseClient.from('courses').select('id,title,slug,description,image_url,published,created_at').order('created_at',{ascending:false}),
+   supabaseClient.from('feedback').select('id,user_id,name,type,title,message,status,created_at').order('created_at',{ascending:false}),
+   supabaseClient.from('lesson_progress').select('id',{count:'exact',head:true}).eq('completed',true)
+  ]);
+  for(const r of [students,coursesData,feedbackData,progressData])if(r.error)throw r.error;
+  adminStudents=students.data||[];adminCourses=coursesData.data||[];adminFeedback=feedbackData.data||[];
+  document.getElementById('adminStudentsCount').textContent=adminStudents.filter(x=>x.role==='student').length;
+  document.getElementById('adminCoursesCount').textContent=adminCourses.length;
+  document.getElementById('adminFeedbackCount').textContent=adminFeedback.length;
+  document.getElementById('adminCompletedCount').textContent=progressData.count??'—';
+  renderAdminStudents();renderAdminCourses();renderAdminFeedback();msg.textContent='Dados atualizados com sucesso.';
+ }catch(e){msg.textContent='Não foi possível carregar o painel: '+e.message;}
+}
+function renderAdminStudents(){
+ const box=document.getElementById('adminStudentsList');if(!box)return;
+ const q=(document.getElementById('adminStudentSearch')?.value||'').toLowerCase();
+ const rows=adminStudents.filter(x=>((x.display_name||'')+' '+(x.email||'')).toLowerCase().includes(q));
+ box.innerHTML=rows.length?rows.map(x=>`<div class="admin-row"><div><b>${escapeHtml(x.display_name||'Sem nome')}</b><small>${escapeHtml(x.email||'E-mail indisponível')} · ${x.role==='admin'?'Administrador':'Aluno'}</small></div><div class="admin-actions"><span class="tag">${x.role==='admin'?'ADMIN':'ALUNO'}</span></div></div>`).join(''):'<div class="admin-empty">Nenhum aluno encontrado.</div>';
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function changeStudentRole(id,role){
+ if(!isOwnerAdmin||id==='4394be34-d389-447d-8200-f8a1f621f06a')return;
+ if(!confirm('Confirma alterar o cargo deste perfil para '+(role==='admin'?'administrador':'aluno')+'?')){loadAdminPanel();return;}
+ const {error}=await supabaseClient.from('profiles').update({role}).eq('id',id);
+ if(error){alert('Não foi possível alterar o cargo: '+error.message);loadAdminPanel();return;}
+ await loadAdminPanel();
+}
+function renderAdminCourses(){
+ const box=document.getElementById('adminCoursesList');if(!box)return;
+ box.innerHTML=adminCourses.length?adminCourses.map(c=>`<div class="admin-row"><div><b>${escapeHtml(c.title)}</b><small>${escapeHtml(c.slug)} · ${c.published?'Publicado':'Rascunho'}</small></div><div class="admin-actions"><button class="btn secondary small" onclick="editAdminCourse('${c.id}')">Editar</button><button class="btn secondary small" onclick="deleteAdminCourse('${c.id}')">Excluir</button></div></div>`).join(''):'<div class="admin-empty">Nenhum curso cadastrado no Supabase.</div>';
+}
+function resetAdminCourseForm(){document.getElementById('adminCourseForm').reset();document.getElementById('adminCourseId').value='';}
+function editAdminCourse(id){const c=adminCourses.find(x=>x.id===id);if(!c)return;document.getElementById('adminCourseId').value=c.id;document.getElementById('adminCourseTitle').value=c.title;document.getElementById('adminCourseSlug').value=c.slug;document.getElementById('adminCourseDescription').value=c.description||'';document.getElementById('adminCourseImage').value=c.image_url||'';document.getElementById('adminCoursePublished').checked=!!c.published;document.getElementById('adminCourseForm').scrollIntoView({behavior:'smooth'});}
+async function saveAdminCourse(event){event.preventDefault();if(!isOwnerAdmin)return;const id=document.getElementById('adminCourseId').value;const payload={title:document.getElementById('adminCourseTitle').value.trim(),slug:document.getElementById('adminCourseSlug').value.trim().toLowerCase().replace(/\s+/g,'-'),description:document.getElementById('adminCourseDescription').value.trim(),image_url:document.getElementById('adminCourseImage').value.trim()||null,published:document.getElementById('adminCoursePublished').checked};const q=id?supabaseClient.from('courses').update(payload).eq('id',id):supabaseClient.from('courses').insert(payload);const {error}=await q;if(error){alert('Erro ao salvar curso: '+error.message);return;}resetAdminCourseForm();await loadAdminPanel();alert('Curso salvo no Supabase.');}
+async function deleteAdminCourse(id){if(!isOwnerAdmin||!confirm('Excluir este curso e os módulos/aulas relacionados?'))return;const {error}=await supabaseClient.from('courses').delete().eq('id',id);if(error){alert('Erro ao excluir: '+error.message);return;}await loadAdminPanel();}
+function renderAdminFeedback(){const box=document.getElementById('adminFeedbackList');if(!box)return;const labels={pending:'Pendente',in_analysis:'Em análise',resolved:'Resolvido'};box.innerHTML=adminFeedback.length?adminFeedback.map(f=>`<div class="admin-row" style="align-items:flex-start"><div style="flex:1;min-width:220px"><b>${escapeHtml(f.title)}</b><small>${escapeHtml(f.name||'Aluno')} · ${f.type==='bug'?'Bug':f.type==='suggestion'?'Sugestão':'Outro'} · ${new Date(f.created_at).toLocaleString('pt-BR')}</small><p style="white-space:pre-wrap;color:#c5bdd2;font-size:13px">${escapeHtml(f.message)}</p></div><div class="admin-actions"><select aria-label="Status do feedback" onchange="updateFeedbackStatus('${f.id}',this.value)">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${f.status===k?'selected':''}>${v}</option>`).join('')}</select></div></div>`).join(''):'<div class="admin-empty">Nenhum relato recebido ainda.</div>';}
+async function updateFeedbackStatus(id,status){if(!isOwnerAdmin)return;const {error}=await supabaseClient.from('feedback').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert('Erro ao atualizar status: '+error.message);return;}await loadAdminPanel();}
+async function submitFeedback(){if(!currentUser){document.getElementById('feedbackMessage').textContent='Entre na sua conta para enviar feedback.';return;}const title=document.getElementById('feedbackTitle').value.trim(),message=document.getElementById('feedbackBody').value.trim();if(!title||!message){document.getElementById('feedbackMessage').textContent='Preencha o resumo e os detalhes.';return;}const payload={user_id:currentUser.id,name:document.getElementById('feedbackName').value.trim()||currentUser.user_metadata?.display_name||currentUser.email,type:document.getElementById('feedbackType').value,title,message};const {error}=await supabaseClient.from('feedback').insert(payload);const out=document.getElementById('feedbackMessage');if(error){out.textContent='Não foi possível enviar: '+error.message;return;}document.getElementById('feedbackTitle').value='';document.getElementById('feedbackBody').value='';out.textContent='Relato enviado! Obrigado por ajudar a melhorar a LevelUp Academy. 💜';}
+
 function initAi(){const sel=document.getElementById('aiCourse');if(!sel.options.length){sel.innerHTML=courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join('');}if(currentCourse)sel.value=currentCourse.id;updateAiLessons()}
 function updateAiLessons(){const c=courses.find(x=>x.id===document.getElementById('aiCourse').value)||courses[0];document.getElementById('aiLesson').innerHTML=c.lessons.map((l,i)=>`<option value="${i}">${i+1}. ${l[0]}</option>`).join('');}
 function suggestAi(t){document.getElementById('aiQuestion').value=t;document.getElementById('aiQuestion').focus()}
 function addAiMessage(text,who){const box=document.getElementById('aiMessages');const el=document.createElement('div');el.className='ai-msg '+(who==='user'?'user':'bot');el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;}
 async function sendAiQuestion(){const input=document.getElementById('aiQuestion'),btn=document.getElementById('aiSend'),status=document.getElementById('aiStatus');const question=input.value.trim();if(!question)return;const c=courses.find(x=>x.id===document.getElementById('aiCourse').value)||courses[0];const lessonIndex=Number(document.getElementById('aiLesson').value)||0;const lesson=c.lessons[lessonIndex];addAiMessage(question,'user');input.value='';if(!LEVELUP_AI_ENDPOINT){addAiMessage('Ainda falta conectar o servidor seguro do LevelUp AI. A interface está pronta, mas não vou fingir que esta resposta veio de uma IA. Assim que configurarmos o Supabase e a chave Gemini no servidor, este chat começará a responder de verdade.','bot');status.textContent='Configuração pendente: conectar o backend seguro.';return;}btn.disabled=true;btn.textContent='...';status.textContent='O LevelUp AI está preparando sua resposta...';try{const material=c.lessons.map((l,i)=>`Aula ${i+1}: ${l[0]}\n${l[1]}\n${l[2]}\nExemplo: ${l[3]}\nDesafio: ${l[4]}`).join('\n\n');const res=await fetch(LEVELUP_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({course:c.title,lesson:lesson[0],material,question,history:aiHistory.slice(-6)})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Falha ao consultar o professor.');const answer=data.answer||'Não consegui formular uma resposta agora.';addAiMessage(answer,'bot');aiHistory.push({role:'user',text:question},{role:'model',text:answer});aiHistory=aiHistory.slice(-8);status.textContent='Resposta gerada pelo LevelUp AI · Curso: '+c.title;}catch(e){addAiMessage(e.message||'Não consegui conectar ao professor agora.','bot');status.textContent='Verifique a conexão e tente novamente.';}finally{btn.disabled=false;btn.textContent='Enviar ↗';}}
 
-function setAuthMode(mode){authMode=mode;document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('signupTab').classList.toggle('active',mode==='signup');document.getElementById('authTitle').textContent=mode==='login'?'Bem-vindo de volta':'Crie sua conta';document.getElementById('authIntro').textContent=mode==='login'?'Entre com seu e-mail e senha para continuar seus estudos.':'Cadastre-se para acessar a LevelUp Academy como aluno.';document.getElementById('authSubmit').textContent=mode==='login'?'Entrar na plataforma':'Criar minha conta';document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';document.getElementById('authMessage').textContent=''}
+function setAuthMode(mode){authMode=mode;document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('signupTab').classList.toggle('active',mode==='signup');document.getElementById('authTitle').textContent=mode==='login'?'Bem-vindo de volta':'Crie sua conta';document.getElementById('authIntro').textContent=mode==='login'?'Entre com seu e-mail e senha para continuar seus estudos.':'Cadastre-se para acessar a LevelUp Academy como aluno.';document.getElementById('authSubmit').textContent=mode==='login'?'Entrar na plataforma':'Criar minha conta';document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';document.getElementById('forgotPasswordBtn').style.display=mode==='login'?'block':'none';document.getElementById('authMessage').textContent=''}
+async function sendPasswordRecovery(){const email=document.getElementById('authEmail').value.trim();if(!email){authMessage('Digite seu e-mail para receber o link de recuperação.',true);return;}const redirectTo=location.origin+location.pathname;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo});if(error){authMessage('Não foi possível enviar o e-mail: '+error.message,true);return;}authMessage('Se o endereço estiver cadastrado, você receberá um link para redefinir a senha. Confira sua caixa de entrada.');}
 function authMessage(msg,isError=false){const el=document.getElementById('authMessage');el.textContent=msg;el.style.color=isError?'#ff8294':'#c9afff'}
 function continueAsGuest(){currentUser=null;visitorMode=true;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}
 function openAccount(){document.getElementById('authGate').style.display='grid';setAuthMode('login')}
-function updateProfile(){const name=currentUser?.user_metadata?.display_name||currentUser?.email||'Visitante';document.getElementById('profileName').textContent=currentUser?name:'Visitante';document.getElementById('profileMode').textContent=currentUser?'Conta conectada · progresso neste dispositivo':'Modo visitante · progresso local';document.getElementById('profileAvatar').textContent=(currentUser?name[0]:'V').toUpperCase();document.getElementById('profileAvatar').style.boxShadow=frameShadow(state.equippedFrame);const action=document.getElementById('profileAction');if(currentUser){action.textContent='Sair';action.onclick=signOutUser}else{action.textContent='Entrar';action.onclick=openAccount}}
-async function submitAuth(event){event.preventDefault();if(!supabaseClient){authMessage('Não foi possível carregar o serviço de autenticação. Atualize a página e tente novamente.',true);return}const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const button=document.getElementById('authSubmit');button.disabled=true;button.textContent='Aguarde...';try{if(authMode==='signup'){const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;if(data.session){currentUser=data.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else{authMessage('Cadastro enviado! Confira seu e-mail para confirmar a conta. Depois volte aqui e entre com sua senha.');setAuthMode('login')}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}}catch(err){authMessage(err.message||'Não foi possível autenticar. Confira os dados e tente novamente.',true)}finally{button.disabled=false;button.textContent=authMode==='login'?'Entrar na plataforma':'Criar minha conta'}}
+function updateProfile(){const name=currentUser?.user_metadata?.display_name||currentUser?.email||'Visitante';document.getElementById('profileName').textContent=currentUser?name:'Visitante';document.getElementById('profileMode').textContent=currentUser?(isOwnerAdmin?'Proprietário · conta conectada':'Conta conectada · progresso neste dispositivo'):'Modo visitante · progresso local';document.getElementById('profileAvatar').textContent=(currentUser?name[0]:'V').toUpperCase();document.getElementById('profileAvatar').style.boxShadow=frameShadow(state.equippedFrame);const action=document.getElementById('profileAction');if(currentUser){action.textContent='Sair';action.onclick=signOutUser}else{action.textContent='Entrar';action.onclick=openAccount}}
+async function submitAuth(event){event.preventDefault();if(!supabaseClient){authMessage('Não foi possível carregar o serviço de autenticação. Atualize a página e tente novamente.',true);return}const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const button=document.getElementById('authSubmit');button.disabled=true;button.textContent='Aguarde...';try{if(authMode==='signup'){const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;if(data.session){currentUser=data.user;visitorMode=false;state=readState();await refreshAuthorization();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else{authMessage('Cadastro enviado! Confira seu e-mail para confirmar a conta. Depois volte aqui e entre com sua senha.');setAuthMode('login')}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;visitorMode=false;state=readState();await refreshAuthorization();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}}catch(err){authMessage(err.message||'Não foi possível autenticar. Confira os dados e tente novamente.',true)}finally{button.disabled=false;button.textContent=authMode==='login'?'Entrar na plataforma':'Criar minha conta'}}
 async function signOutUser(){if(supabaseClient)await supabaseClient.auth.signOut();currentUser=null;visitorMode=true;state=readState();updateProfile();init();openAccount()}
-async function bootAuth(){if(!supabaseClient){document.getElementById('authGate').style.display='grid';authMessage('Serviço de autenticação indisponível. Você ainda pode entrar como visitante.',true);return}try{const {data}=await supabaseClient.auth.getSession();if(data.session){currentUser=data.session.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else{document.getElementById('authGate').style.display='grid';setAuthMode('login')}}catch(e){document.getElementById('authGate').style.display='grid';setAuthMode('login')}}
-supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user){currentUser=session.user;visitorMode=false;state=readState();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else if(event==='SIGNED_OUT'){currentUser=null;visitorMode=true;state=readState();updateProfile();init();renderProfile()}});
+async function bootAuth(){if(location.hash.includes('reset-password')||location.hash.includes('type=recovery')){document.getElementById('authGate').style.display='grid';document.getElementById('authTitle').textContent='Redefinir senha';document.getElementById('authIntro').textContent='Digite sua nova senha para concluir a recuperação.';document.getElementById('loginTab').style.display='none';document.getElementById('signupTab').style.display='none';document.getElementById('authPassword').value='';document.getElementById('authPassword').placeholder='Nova senha (mínimo 6 caracteres)';document.getElementById('authSubmit').textContent='Salvar nova senha';document.getElementById('authForm').onsubmit=async function(ev){ev.preventDefault();const pw=document.getElementById('authPassword').value;if(pw.length<6){authMessage('A senha precisa ter pelo menos 6 caracteres.',true);return;}const {error}=await supabaseClient.auth.updateUser({password:pw});if(error){authMessage(error.message,true);return;}authMessage('Senha atualizada! Agora você já pode entrar.');history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),1200);};return;}if(!supabaseClient){document.getElementById('authGate').style.display='grid';authMessage('Serviço de autenticação indisponível. Você ainda pode entrar como visitante.',true);return}try{const {data}=await supabaseClient.auth.getSession();if(data.session){currentUser=data.session.user;visitorMode=false;state=readState();await refreshAuthorization();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else{document.getElementById('authGate').style.display='grid';setAuthMode('login')}}catch(e){document.getElementById('authGate').style.display='grid';setAuthMode('login')}}
+supabaseClient?.auth.onAuthStateChange(async (event,session)=>{if(event==='SIGNED_IN'&&session?.user){currentUser=session.user;visitorMode=false;state=readState();await refreshAuthorization();document.getElementById('authGate').style.display='none';updateProfile();init();renderProfile()}else if(event==='PASSWORD_RECOVERY'){document.getElementById('authGate').style.display='grid';document.getElementById('authTitle').textContent='Redefinir senha';document.getElementById('authIntro').textContent='Digite sua nova senha para concluir a recuperação.';document.getElementById('loginTab').style.display='none';document.getElementById('signupTab').style.display='none';document.getElementById('authPassword').value='';document.getElementById('authPassword').placeholder='Nova senha (mínimo 6 caracteres)';document.getElementById('authSubmit').textContent='Salvar nova senha';document.getElementById('authForm').onsubmit=async function(ev){ev.preventDefault();const pw=document.getElementById('authPassword').value;if(pw.length<6){authMessage('A senha precisa ter pelo menos 6 caracteres.',true);return;}const {error}=await supabaseClient.auth.updateUser({password:pw});if(error){authMessage(error.message,true);return;}authMessage('Senha atualizada! Agora você já pode entrar.');history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),1200);};}else if(event==='SIGNED_OUT'){currentUser=null;visitorMode=true;isOwnerAdmin=false;document.getElementById('adminNav').style.display='none';state=readState();updateProfile();init();renderProfile()}});
 
 bootAuth();
 </script>
